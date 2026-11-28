@@ -56,7 +56,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------------------------------------------------------------- estrutura */
 
 .app { display: grid; grid-template-columns: var(--trilho) minmax(0, 1fr); min-height: 100vh; }
-html, body { overflow-x: hidden; }
+body { overflow-x: clip; }
 img, svg, iframe { max-width: 100%; }
 
 .trilho {

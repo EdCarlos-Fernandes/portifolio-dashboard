@@ -1,4 +1,4 @@
-import { projetos, categorias, formacoes, cursos } from './dados.js?v=18';
+import { projetos, categorias, formacoes, cursos } from './dados.js?v=19';
 
 // ================================================================ utilitários
 const $ = (s, raiz = document) => raiz.querySelector(s);
