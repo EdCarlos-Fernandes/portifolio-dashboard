@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Consolas, 'JetBrains Mono', monospace" font-size="15">
+  <!-- Trecho real de src/app/app.component.html do projeto -->
+  <rect width="480" height="300" fill="#18181b"/>
+  <circle cx="22" cy="20" r="5" fill="#dd0031"/><text x="36" y="25" fill="#a1a1aa" font-size="12">app.component.html</text>
+  <text x="20" y="66" fill="#fda4af">&lt;div</text><text x="66" y="66" fill="#fcd34d">*ngFor</text><text x="124" y="66" fill="#e4e4e7">="let tarefa of tarefas.slice(1)"&gt;</text>
+  <text x="40" y="96" fill="#fda4af">&lt;span&gt;</text><text x="98" y="96" fill="#e4e4e7">{{ tarefa.tarefa }}</text><text x="270" y="96" fill="#fda4af">&lt;/span&gt;</text>
+  <text x="40" y="126" fill="#fda4af">&lt;button</text><text x="110" y="126" fill="#fcd34d">(click)</text><text x="174" y="126" fill="#e4e4e7">="editar(tarefa)"&gt;</text>
+  <text x="40" y="156" fill="#fda4af">&lt;button</text><text x="110" y="156" fill="#fcd34d">(click)</text><text x="174" y="156" fill="#e4e4e7">="remover(tarefa)"&gt;</text>
+  <text x="20" y="186" fill="#fda4af">&lt;/div&gt;</text>
+  <text x="20" y="246" fill="#71717a">// Angular 16 com TypeScript</text>
+</svg>

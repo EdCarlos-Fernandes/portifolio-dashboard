@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Tabuada</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Tabuada</h1>
+                <div class="toggle-theme" id="toggle-theme" aria-label="Selecionar tema">
+                    <span class="theme-option active" data-theme="light">☀️</span>
+                    <span class="theme-option" data-theme="dark">🌙</span>
+                    <span class="theme-option" data-theme="painel">⚙️</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="numero">Número base</label>
+                    <input 
+                        type="number" 
+                        id="numero" 
+                        class="input-numero" 
+                        placeholder="Ex: 7" 
+                        min="1"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="range-group">
+                    <div class="range-input">
+                        <label for="inicio">De</label>
+                        <input 
+                            type="number" 
+                            id="inicio" 
+                            class="input-range" 
+                            value="1" 
+                            min="1"
+                        >
+                    </div>
+                    <div class="range-input">
+                        <label for="fim">Até</label>
+                        <input 
+                            type="number" 
+                            id="fim" 
+                            class="input-range" 
+                            value="10" 
+                            min="1"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="gerar-tabuada" class="btn btn-primary">
+                    <span>Gerar Tabuada</span>
+                </button>
+                <button id="limpar-tabuada" class="btn btn-secondary">
+                    <span>Limpar</span>
+                </button>
+            </div>
+
+            <div id="resultado" class="resultado"></div>
+
+            <div id="historico" class="historico-section">
+                <div class="historico-header">
+                    <h2>Histórico</h2>
+                    <button id="abrir-historico" class="btn btn-secondary">Ver histórico</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal do Histórico -->
+    <div id="modal-historico" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-titulo">Histórico de Tabuadas</h2>
+                <button id="fechar-modal" class="btn-fechar">×</button>
+            </div>
+            <div class="modal-body">
+                <!-- View do Histórico -->
+                <div id="view-historico" class="modal-view active">
+                    <div id="historico-lista" class="historico-lista"></div>
+                </div>
+                <!-- View da Tabuada -->
+                <div id="view-tabuada" class="modal-view">
+                    <button id="voltar-historico" class="btn-voltar">← Voltar ao histórico</button>
+                    <div id="tabuada-historico" class="tabuada-historico"></div>
+                </div>
+            </div>
+            <div class="modal-footer" id="modal-footer">
+                <button id="limpar-historico" class="btn btn-secondary">Limpar histórico</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
