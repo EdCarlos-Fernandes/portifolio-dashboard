@@ -45,7 +45,7 @@
     width: 100%;
     transition: all 0.3s ease;
     text-decoration: none;
-    font-size: 1.5vw;
+    font-size: clamp(14px, 1.5vw, 22px);
     border-radius: 10px;
     cursor: pointer;
     color: aliceblue;
@@ -84,7 +84,7 @@
     }
 }
 
-@media screen and (max-width: 376px) {
+@media screen and (max-width: 768px) {
     .cabecalho--logo {
         transform: scale(3) translate(-85px, 7px);
     }

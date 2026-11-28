@@ -1,72 +1,92 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
+/* a página ocupa a tela toda e o cartão fica centralizado em qualquer tamanho */
 .container {
-    width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 24px 16px;
 }
+
 .container--form {
     display: flex;
-    width: 60vw;
-    height: 90vh;
-    background-color: aqua;
-    justify-content: center;
     flex-direction: column;
-    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 520px;
+    padding: 32px 28px;
+    background-color: aqua;
     border-radius: 20px;
 }
+
 .container--form--h1 {
+    margin: 0 0 6px;
+    text-align: center;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
 }
+
 .container--form label {
-    width: 35vw;
-    display: flex;
-    justify-content: space-evenly;
-    font-size: 2rem;
-    padding: 5px;
-}
-.container--form label input {
-    width: 20vw;
-    padding: 5px;
-    margin: 10px;
-    outline: none;
-    border: 1px solid gray;
-    border-radius: 10px
-}
-.container--form--msg {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: 8px;
+    width: 100%;
+    font-size: 1.15rem;
+    font-weight: bold;
 }
+
+.container--form label input,
 .container--form--msg textarea {
-    width: 25vw;
-    height: 15vh;
-    padding: 5px;
-    margin: 10px;
+    width: 100%;
+    padding: 12px 14px;
     outline: none;
     border: 1px solid gray;
     border-radius: 10px;
-    max-width: 30vw;
-    max-height: 35vh;
-    min-width: 25vw;
-    min-height: 10vh;
+    font-size: 1rem;
+    font-family: inherit;
 }
+
+.container--form label input:focus,
+.container--form--msg textarea:focus {
+    border-color: darkcyan;
+    box-shadow: 0 0 0 3px rgba(0, 139, 139, 0.25);
+}
+
+.container--form--msg textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
 .container--form--btn {
-    background-color: darkcyan;
-    margin: 20px;
-    width: 25vw;
-    height: 7vh;
-    border-radius: 10px;
-    border: none;
-    font-size: 2rem;
-    padding: 10px;
-    cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background-color: darkcyan;
     color: aliceblue;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.container--form--btn:hover {
+    background-color: #006d6d;
+}
+
+@media (max-width: 480px) {
+    .container--form {
+        padding: 24px 18px;
+    }
 }

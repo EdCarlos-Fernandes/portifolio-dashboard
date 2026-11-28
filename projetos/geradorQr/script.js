@@ -6,11 +6,17 @@ function generateQRCode() {
     const qrSizeValue = document.getElementById('qrSizeValue').innerText;
     const qrSize = parseInt(qrSizeValue);
     const errorCorrection = document.getElementById('errorCorrection').value;
+    const canvas = document.getElementById('qrCanvas');
+    document.getElementById('vazio').hidden = Boolean(data);
+    if (!data) {
+        canvas.removeAttribute('width');
+        canvas.removeAttribute('height');
+        return;
+    }
     const qr = qrcode(0, errorCorrection);
     qr.addData(data);
     qr.make();
 
-    const canvas = document.getElementById('qrCanvas');
     const ctx = canvas.getContext('2d');
     const moduleSize = qrSize / qr.getModuleCount();
     canvas.width = qrSize;
@@ -60,13 +66,8 @@ function updateQRCode() {
 document.addEventListener("DOMContentLoaded", () => {
     const size = document.getElementById('qrSize');
     size.addEventListener('input', function () {
-        const dat = document.getElementById('data').value;
-        if (dat) {
-            document.getElementById('qrSizeValue').innerText = this.value;
-            updateQRCode();
-        } else {
-            alert(`Digite algo para gerar o QR code.`);
-        }
+        document.getElementById('qrSizeValue').innerText = this.value;
+        updateQRCode();
     });
 
     const backgroundColorInput = document.getElementById('background');

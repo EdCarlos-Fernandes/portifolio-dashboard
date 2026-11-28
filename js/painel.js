@@ -1,4 +1,4 @@
-import { projetos, categorias, formacoes, cursos } from './dados.js?v=16';
+import { projetos, categorias, formacoes, cursos } from './dados.js?v=18';
 
 // ================================================================ utilitários
 const $ = (s, raiz = document) => raiz.querySelector(s);
@@ -36,6 +36,9 @@ const singular = { sistema: 'Sistema', ferramenta: 'Ferramenta', interface: 'Int
 const corCategoria = { sistema: 'var(--rosa)', ferramenta: 'var(--ciano)', interface: 'var(--ambar)', estudo: 'var(--verde)' };
 const corArea = { 'Front-end': '#38c9d6', JavaScript: '#f4b544', PHP: '#8b7bff', 'Banco de dados': '#3fd4a0', WordPress: '#5b8cff', SEO: '#ff5c93' };
 const comDemo = projetos.filter((p) => p.demo);
+const origemDe = (p) => p.origem || (p.categoria === 'estudo' ? 'Estudo' : 'Projeto pessoal');
+const classeOrigem = { Freelance: 'freelance', 'Teste técnico': 'teste', Estudo: 'estudo', 'Projeto pessoal': 'pessoal' };
+const seloOrigem = (p) => el('span', { class: `selo-origem ${classeOrigem[origemDe(p)]}` }, origemDe(p));
 const metaDe = (p) => `${singular[p.categoria]}, ${p.ano}`;
 const anoAtual = new Date().getFullYear();
 
@@ -88,7 +91,7 @@ function botoesProjeto(p, { claro = false } = {}) {
 function abrirDetalhes(p) {
     $('[data-d-imagem]').src = p.imagem;
     $('[data-d-imagem]').alt = `Tela do projeto ${p.titulo}`;
-    $('[data-d-meta]').textContent = `${metaDe(p)}${p.demo ? ', dá para testar aqui' : ''}`;
+    $('[data-d-meta]').replaceChildren(seloOrigem(p), `${metaDe(p)}${p.demo ? ', dá para testar aqui' : ''}`);
     $('[data-d-titulo]').textContent = p.titulo;
     $('[data-d-descricao]').textContent = p.descricao;
     $('[data-d-tags]').replaceChildren(...p.tecnologias.map((t) => el('li', {}, t)));
@@ -103,6 +106,7 @@ function poster(p, { comResumo = false } = {}) {
         el('span', { class: 'poster-capa' },
             el('img', { src: p.imagem, alt: '', loading: 'lazy', width: 320, height: 200 }),
             p.demo && el('span', { class: 'selo-demo' }, icone('play'), 'Demo'),
+            seloOrigem(p),
             el('span', { class: 'ano' }, p.ano)),
         el('span', { class: 'poster-texto' },
             el('strong', {}, p.titulo),

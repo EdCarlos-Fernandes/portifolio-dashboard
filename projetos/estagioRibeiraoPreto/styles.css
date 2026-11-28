@@ -33,3 +33,25 @@ body {
     overflow-x: auto;
   }
   
+/* Responsividade: código rola por dentro do bloco e títulos diminuem no celular */
+pre {
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 576px) {
+    header h1 {
+        font-size: 1.75rem;
+    }
+    h2 {
+        font-size: 1.4rem;
+    }
+    pre {
+        font-size: 0.8rem;
+        padding: 12px !important;
+    }
+    .nav-link {
+        padding: 6px 10px;
+    }
+}

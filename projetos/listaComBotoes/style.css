@@ -147,33 +147,73 @@
     justify-content: space-around;
     align-items: center;
 }
-/* Estilos específicos para dispositivos móveis (até 767px de largura) */
+/* Celular e tablet (até 767px): tudo empilhado, campos na largura da tela */
 @media screen and (max-width: 767px) {
     .caixa {
-        flex-direction: column;
+        position: static;
+        min-height: 100vh;
+        height: auto;
         justify-content: flex-start;
-        width: 100%;
-
+        padding: 24px 16px 32px;
+        box-sizing: border-box;
+        gap: 20px;
     }
-    .caixa__2 {
-        width: 90vw;
+    .caixa__1 {
+        height: auto;
+        gap: 18px;
+        padding-bottom: 0;
     }
     .caixa__label {
+        width: 100%;
+        max-width: 420px;
+        gap: 10px;
         font-size: 1.5rem;
+        text-align: center;
     }
-    .caixa__label input {
-        font-size: 1.2rem;
-        padding: 8px 30px;
-        width: 50%;
+    .caixa__label input,
+    .pesquisar input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        font-size: 1.1rem;
+        border-radius: 8px;
+    }
+    .caixa__botoes {
+        flex-direction: row;
+        width: 100%;
+        max-width: 420px;
+        gap: 10px;
     }
     .botoes {
-        width: 100%;
-        font-size: 1.2rem;
-    }
-    .textos {
-        font-size: 1.2rem;
+        flex: 1;
+        width: auto;
+        margin: 0;
+        font-size: 1.1rem;
     }
     .pesquisar {
-        top: -30px;
+        position: static;
+        width: 100%;
+        max-width: 420px;
+        gap: 8px;
+    }
+    #fazer__pesquisa {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        background-color: #dcd3eb;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+    .caixa__2 {
+        width: 100%;
+        max-width: 420px;
+        height: 50vh;
+        box-sizing: border-box;
+        overflow-y: auto;
+    }
+    .textos {
+        font-size: 1.1rem;
+        min-height: 40px;
+        width: calc(100% - 10px);
     }
 }

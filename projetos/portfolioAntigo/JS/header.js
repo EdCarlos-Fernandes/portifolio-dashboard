@@ -46,7 +46,7 @@ const header = (pagina) => {
 
     let logo = document.createElement("img");
     logo.setAttribute("class", "cabecalho--logo");
-    logo.setAttribute("src", "../IMGS/eddy.png");
+    logo.setAttribute("src", "./IMGS/eddy.png");
 
     let nav = document.createElement("ul");
     nav.setAttribute("class", "cabecalho--botao");

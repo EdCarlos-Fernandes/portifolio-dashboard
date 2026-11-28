@@ -12,13 +12,13 @@ const headerHamburguer = (pagina) => {
 
     let btn = document.createElement("img");
     btn.setAttribute("class", "cabecalho--botao--hamburguer");
-    btn.setAttribute("src", "../IMGS/menu.png");
+    btn.setAttribute("src", "./IMGS/menu.png");
     pagina.appendChild(btn);
 
 
     let remover = document.createElement("img");
     remover.setAttribute("class", "cabecalho--botao--hamburguer--remover");
-    remover.setAttribute("src", "../IMGS/remover.png");
+    remover.setAttribute("src", "./IMGS/remover.png");
     div.appendChild(remover);
 
 

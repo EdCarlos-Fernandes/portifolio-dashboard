@@ -121,3 +121,39 @@ input[type="number"]::-webkit-outer-spin-button {
 .res:hover {
     transform: scale(1.11);
 }
+
+/* Responsividade: a página cresce com a tabuada (antes cortava em telas baixas)
+   e o cartão acompanha a largura do celular */
+body {
+    min-height: 100vh;
+    height: auto;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    background: #f0f2f5;
+}
+
+.container {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-group {
+    width: 100%;
+    gap: 12px;
+}
+
+.form-group .botao {
+    flex: 1;
+}
+
+@media (max-width: 480px) {
+    .input-numero {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+        margin-bottom: 24px;
+    }
+    .tabuada {
+        padding: 16px;
+    }
+}

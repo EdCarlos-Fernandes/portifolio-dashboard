@@ -5,7 +5,7 @@
     display: none;
 }
 
-@media screen and (max-width: 376px) {
+@media screen and (max-width: 768px) {
     .header-hamburguer {
         position: fixed;
         height: 100vh;
@@ -47,5 +47,25 @@
         left: 85vw;
         top: 5vh;
         z-index: 9998;
+    }
+}
+
+/* botões do menu com tamanho fixo em celular e tablet (antes cresciam junto com a tela) */
+@media screen and (max-width: 768px) {
+    .cabecalho--botao--hamburguer {
+        width: clamp(36px, 10vw, 48px);
+        top: 18px;
+        cursor: pointer;
+    }
+    .cabecalho--botao--hamburguer--remover {
+        width: clamp(28px, 8vw, 40px);
+        height: auto;
+        left: auto;
+        right: 6vw;
+        top: 22px;
+        cursor: pointer;
+    }
+    .header-hamburguer .cabecalho--botao li a {
+        font-size: clamp(20px, 6.5vw, 32px) !important;
     }
 }

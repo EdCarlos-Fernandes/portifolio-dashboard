@@ -127,3 +127,44 @@ a {
 a:hover {
     color: #0056b3;
 }
+
+
+/* Celular e tablet: a prévia do badge sai de cima do título e fica presa no rodapé da tela */
+@media (max-width: 767px) {
+    .container {
+        margin-top: 24px;
+        margin-bottom: 180px !important;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    .previa-fixa {
+        top: auto !important;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        z-index: 10;
+    }
+
+    .previa-fixa #badgePreview {
+        border-radius: 16px 16px 0 0;
+        padding: 14px 16px;
+        box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .previa-fixa .mt-4 {
+        margin-top: 10px !important;
+    }
+
+    .form-group.d-flex {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .form-group.d-flex > div {
+        flex: 1 1 140px;
+    }
+}

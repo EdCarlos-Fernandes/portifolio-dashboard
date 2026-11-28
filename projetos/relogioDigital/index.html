@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Relógio digital com fundo colorido</title>
 
     <style>
         body {
@@ -13,17 +13,23 @@
             background-color: darkcyan;
         }
         main {
-            width: 100vw;
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            flex-wrap: nowrap;
+            padding: 0 12px;
+            box-sizing: border-box;
+            transition: background-color 0.6s ease;
         }
+        /* os números crescem e diminuem com a tela, sem quebrar linha no celular */
         span {
-            font-size: 50px;
-            margin: 5px;
-            padding: 10px;
-            border-radius: 5px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-variant-numeric: tabular-nums;
+            font-size: clamp(32px, 11vw, 96px);
+            margin: 0 clamp(2px, 1vw, 8px);
+            padding: clamp(6px, 2vw, 16px);
+            border-radius: clamp(5px, 1.5vw, 12px);
         }
         .hora, .minuto, .segundo {
             background-color: #fff;
@@ -58,13 +64,13 @@
                 
         const formatTime = (time) => {
             if (time < 10) {
-                return `0 ${time}`;
+                return `0${time}`;
             } else {
                 return time
             }
         }
 
-        setInterval(() => {
+        const atualizar = () => {
             let datas = new Date();
             let horas = datas.getHours();
             let minutos =  datas.getMinutes();
@@ -76,7 +82,9 @@
             segundo.innerHTML = `${formatTime(segundos)}`;
 
             gerar_cor();
-        }, 1000);
+        };
+        atualizar();
+        setInterval(atualizar, 1000);
 
     </script>
 </body>

@@ -203,3 +203,132 @@ body {
     text-align: justify;
     margin-top: -100px;
 }
+
+/* ======================================================================
+   Telas menores que o layout original (1080px): tudo passa a acompanhar
+   a largura da tela, sem perder a cara do PSD no computador.
+   ====================================================================== */
+img {
+    max-width: 100%;
+}
+
+@media (max-width: 1100px) {
+    body {
+        display: block;
+    }
+    .container,
+    .container--header {
+        width: 100%;
+    }
+    .container {
+        height: auto;
+        padding-bottom: 80px;
+        overflow-x: hidden;
+    }
+    .container--header--lista {
+        width: auto;
+        flex: 1;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .container--main3--p3 {
+        margin-top: 24px;
+        width: min(560px, 90vw);
+        height: auto;
+    }
+}
+
+@media (max-width: 760px) {
+    .container--header {
+        height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 16px 16px;
+        box-sizing: border-box;
+    }
+    .container--header--imagens {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        width: auto;
+    }
+    .container--header--logo1,
+    .container--header--logo2 {
+        position: static;
+    }
+    .container--header--logo1 {
+        width: 26px;
+        height: 32px;
+    }
+    .container--header--logo2 {
+        width: 96px;
+        height: 17px;
+    }
+    /* o menu completo da Apple vira uma faixa que rola para o lado */
+    .container--header--lista {
+        position: static;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 18px;
+        margin: 14px 0 0;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+    .container--header--lista::-webkit-scrollbar {
+        display: none;
+    }
+    .container--header--lista li {
+        flex: none;
+    }
+    .container--header--footer--lista {
+        position: static;
+        width: 100%;
+        margin: 14px 0 0;
+        padding: 0;
+        gap: 16px;
+        justify-content: flex-end;
+    }
+    .container--main {
+        margin-top: 0;
+    }
+    .container--main--caixa1--h1 {
+        font-size: clamp(44px, 15vw, 72px);
+        top: -40px;
+        margin: 0;
+        text-align: center;
+    }
+    .container--main--caixa1 img {
+        width: min(240px, 64vw);
+        height: auto;
+        top: 70px;
+    }
+    .container--main--caixa2 {
+        top: -20px;
+        gap: 16px;
+        width: auto;
+    }
+    .container--main2--h2,
+    .container--main3--h2 {
+        font-size: clamp(30px, 9vw, 44px);
+        text-align: center;
+        padding: 0 16px;
+        margin-top: 60px;
+    }
+    .container--main2--img2 {
+        width: 92%;
+        height: auto;
+    }
+    .container--main3--imgs3 {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+    .container--main3--img3 {
+        width: min(300px, 41vw);
+    }
+    .container--main3--p3 {
+        text-align: left;
+    }
+}

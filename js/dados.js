@@ -1,12 +1,14 @@
 // Tudo o que aparece no portfólio sai daqui. Para mudar um texto, mude neste arquivo.
 
 // categoria: sistema | ferramenta | interface | estudo
+// origem: Freelance | Teste técnico (sem origem: Projeto pessoal, ou Estudo quando a categoria é estudo)
 // demo: endereço para testar dentro do portfólio (começa com /projetos/...)
 // site: endereço público fora do portfólio
 // codigo: repositório no GitHub (vazio quando é privado)
 export const projetos = [
     {
         id: 'delivery',
+        origem: 'Freelance',
         destaque: true,
         titulo: 'Delivery com painel admin',
         imagem: '/IMGS/delivery.png',
@@ -55,6 +57,7 @@ export const projetos = [
     },
     {
         id: 'estagio-sp',
+        origem: 'Teste técnico',
         titulo: 'Teste técnico: estágio em São Paulo',
         imagem: '/IMGS/estagioSaoPaulo.webp',
         categoria: 'estudo',
@@ -67,6 +70,7 @@ export const projetos = [
     },
     {
         id: 'estagio-rp',
+        origem: 'Teste técnico',
         titulo: 'Teste técnico: estágio em Ribeirão Preto',
         imagem: '/IMGS/estagioRibeiraoPreto.webp',
         categoria: 'estudo',
@@ -103,7 +107,7 @@ export const projetos = [
     {
         id: 'qrcode',
         titulo: 'Gerador de QR Code',
-        imagem: '/IMGS/qrcode.png',
+        imagem: '/IMGS/qrcode.webp',
         categoria: 'ferramenta',
         ano: 2023,
         tecnologias: ['JavaScript', 'Bootstrap'],
